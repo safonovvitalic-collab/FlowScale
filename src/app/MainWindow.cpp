@@ -607,19 +607,19 @@ void MainWindow::PaintMain() {
         wchar_t v[32];
         swprintf_s(v, L"%d%%", int(ui_.rcasAmount * 100.f + 0.5f));
         caption(mx + Dp(lay::PanelPad), p + Dp(84), mw / 2, L"Sharpen after FG (RCAS)");
-        Txt({ geo_.slRcas.left, p + Dp(84), geo_.slRcas.right, p + Dp(100) }, v, fValue_, pal::Text2);
+        Txt({ geo_.slRcas.left, p + Dp(84), geo_.slRcas.right, p + Dp(100) }, v, fValue_.Get(), pal::Text2);
         DrawSlider(geo_.slRcas, ui_.rcasAmount, hover_ == HIT_SL_RCAS || drag_ == HIT_SL_RCAS);
 
         swprintf_s(v, L"%d%%", int(ui_.artifactSuppression * 100.f + 0.5f));
         caption(mx + Dp(lay::PanelPad), p + Dp(132), mw / 2, L"Artifact suppression");
-        Txt({ geo_.slArt.left, p + Dp(132), geo_.slArt.right, p + Dp(148) }, v, fValue_, pal::Text2);
+        Txt({ geo_.slArt.left, p + Dp(132), geo_.slArt.right, p + Dp(148) }, v, fValue_.Get(), pal::Text2);
         DrawSlider(geo_.slArt, ui_.artifactSuppression, hover_ == HIT_SL_ART || drag_ == HIT_SL_ART);
 
         Txt({ mx + Dp(lay::PanelPad), p + Dp(182), geo_.swPred.left - Dp(8), p + Dp(204) },
-            L"Predictive motion", fLabel_, pal::Text2);
+            L"Predictive motion", fLabel_.Get(), pal::Text2);
         DrawSwitch(geo_.swPred, ui_.predictive, hover_ == HIT_SW_PRED);
         Txt({ mx + mw / 2 + Dp(12), p + Dp(182), geo_.swHdr.left - Dp(8), p + Dp(204) },
-            L"HDR float pipeline", fLabel_, pal::Text2);
+            L"HDR float pipeline", fLabel_.Get(), pal::Text2);
         DrawSwitch(geo_.swHdr, ui_.hdrPass, hover_ == HIT_SW_HDR);
     }
     y += Dp(lay::FgH + lay::Gap);
@@ -629,7 +629,7 @@ void MainWindow::PaintMain() {
     {
         const int p = y;
         Txt({ mx + Dp(lay::PanelPad), p + Dp(34), geo_.swHud.left - Dp(10), p + Dp(58) },
-            L"Show FPS overlay \x00B7 BASE + GENERATED", fLabel_, pal::Text2);
+            L"Show FPS overlay \x00B7 BASE + GENERATED", fLabel_.Get(), pal::Text2);
         DrawSwitch(geo_.swHud, ui_.showHud, hover_ == HIT_SW_HUD);
         caption(mx + Dp(lay::PanelPad), p + Dp(70), mw - Dp(120), L"FPS cap (0 = display refresh)");
     }
